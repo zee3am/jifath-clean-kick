@@ -1,0 +1,15 @@
+{
+  "name": "jifath-clean-kick",
+  "version": "1.0.0",
+  "description": "Company Profile - Jifath Clean Kick",
+  "main": "index.html",
+  "scripts": {
+    "build": "npx tailwindcss -i ./src/main.css -o ./src/output.css",
+    "watch": "npx tailwindcss -i ./src/main.css -o ./src/output.css --watch"
+  },
+  "author": "Zidan Amir",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.3"
+  }
+}

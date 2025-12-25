@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jifath Clean Kick</title>
+  <link href="./src/output.css" rel="stylesheet" />
+  <style>
+    /* 🌊 Efek Ripple */
+    .ripple {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      opacity: 0.6;
+      background: rgba(255, 255, 255, 0.5);
+      transition: transform 0.6s, opacity 0.8s;
+      pointer-events: none;
+    }
+    .ripple:active::after {
+      transform: scale(4);
+      opacity: 0;
+      transition: transform 0.6s, opacity 0.8s;
+    }
+
+    /* ✨ Animasi Scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-800 bg-gradient-to-b from-yellow-50 via-white to-gray-50">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-black via-gray-900 to-yellow-900 sticky top-0 z-50 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold text-yellow-400 tracking-wide">Jifath Clean Kick</h1>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden md:flex space-x-6 text-white font-medium">
+        <a href="#about" class="hover:text-yellow-400 transition-colors">About</a>
+        <a href="#services" class="hover:text-yellow-400 transition-colors">Services</a>
+        <a href="#gallery" class="hover:text-yellow-400 transition-colors">Gallery</a>
+        <a href="#reviews" class="hover:text-yellow-400 transition-colors">Reviews</a>
+        <a href="#contact" class="hover:text-yellow-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Hamburger Button Mobile -->
+      <button id="menu-btn" class="md:hidden focus:outline-none text-yellow-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <nav id="menu" class="hidden md:hidden bg-gradient-to-b from-gray-900 to-black text-white px-4 pb-4">
+      <a href="#about" class="block py-2 hover:text-yellow-400">About</a>
+      <a href="#services" class="block py-2 hover:text-yellow-400">Services</a>
+      <a href="#gallery" class="block py-2 hover:text-yellow-400">Gallery</a>
+      <a href="#reviews" class="block py-2 hover:text-yellow-400">Reviews</a>
+      <a href="#contact" class="block py-2 hover:text-yellow-400">Contact</a>
+    </nav>
+  </header>
+
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    document.querySelectorAll('#menu a').forEach(link => {
+      link.addEventListener('click', () => menu.classList.add('hidden'));
+    });
+  </script>
+
+  <!-- Hero Section -->
+  <section class="bg-[url('https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a')] bg-cover bg-center text-white text-center py-40 fade-in">
+    <div class="bg-black bg-opacity-70 p-10 inline-block rounded-lg backdrop-blur-sm">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4 text-yellow-300">Bring Your Kicks Back to Life</h2>
+      <p class="text-lg mb-6 text-gray-100">Professional shoe cleaning & care service. Fresh look, fresh steps!</p>
+      <a href="#services" class="ripple bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-500 text-black px-6 py-3 rounded-lg font-semibold hover:from-yellow-500 hover:to-orange-500 transition">
+        Explore Services
+      </a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16 text-center fade-in bg-gradient-to-b from-yellow-100 to-white">
+    <div class="container mx-auto px-6">
+      <h3 class="text-3xl font-bold mb-6 text-yellow-600">About Us</h3>
+      <p class="max-w-2xl mx-auto text-gray-700">
+        Jifath Clean Kick hadir untuk menjaga sepatu kesayanganmu tetap bersih, wangi, dan terawat.
+        Kami menggunakan produk premium dan teknik khusus agar sepatumu terlihat seperti baru lagi.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="bg-gradient-to-r from-yellow-50 via-orange-50 to-yellow-100 py-16 fade-in">
+    <div class="container mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-10 text-gray-800">Our Services</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 bg-white shadow-lg rounded-lg hover:shadow-2xl hover:scale-105 transition-transform border-t-4 border-yellow-400">
+          <img src="./src/images/images2.jpg" alt="Basic Cleaning" class="mx-auto h-40 object-cover rounded mb-4">
+          <h4 class="font-semibold text-xl mb-2 text-yellow-600">Basic Cleaning</h4>
+          <p>Cuci standar untuk membuat sepatu kembali segar & bersih.</p>
+        </div>
+        <div class="p-6 bg-white shadow-lg rounded-lg hover:shadow-2xl hover:scale-105 transition-transform border-t-4 border-orange-400">
+          <img src="./src/images/images3.jpg" alt="Deep Cleaning" class="mx-auto h-40 object-cover rounded mb-4">
+          <h4 class="font-semibold text-xl mb-2 text-orange-600">Deep Cleaning</h4>
+          <p>Pembersihan detail hingga ke dalam, cocok untuk noda membandel.</p>
+        </div>
+        <div class="p-6 bg-white shadow-lg rounded-lg hover:shadow-2xl hover:scale-105 transition-transform border-t-4 border-yellow-500">
+          <img src="./src/images/images4.jpg" alt="Repaint & Care" class="mx-auto h-40 object-cover rounded mb-4">
+          <h4 class="font-semibold text-xl mb-2 text-yellow-700">Repaint & Care</h4>
+          <p>Pengecatan ulang & perawatan ekstra agar tampilan sepatu makin fresh.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="py-16 bg-gradient-to-b from-gray-100 to-yellow-50 fade-in">
+    <div class="container mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-10 text-yellow-600">Gallery</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        <img src="./src/images/images5.jpg" alt="Gallery 1" class="rounded-lg shadow-lg hover:scale-105 transition-transform border-4 border-yellow-300">
+        <img src="./src/images/images6.jpg" alt="Gallery 2" class="rounded-lg shadow-lg hover:scale-105 transition-transform border-4 border-orange-300">
+        <img src="./src/images/images7.webp" alt="Gallery 3" class="rounded-lg shadow-lg hover:scale-105 transition-transform border-4 border-yellow-400">
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="bg-gradient-to-r from-yellow-200 via-yellow-50 to-orange-100 py-16 fade-in">
+    <div class="container mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-10 text-gray-800">What Customers Say</h3>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow hover:scale-105 transition-transform border-l-4 border-yellow-400">
+          <p>"Sepatu saya jadi kinclong lagi, servisnya cepat dan hasilnya memuaskan!"</p>
+          <span class="block mt-4 font-semibold text-yellow-700">- Jokowi</span>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow hover:scale-105 transition-transform border-l-4 border-orange-400">
+          <p>"Deep cleaning benar-benar bikin sneakers kesayangan saya seperti baru beli."</p>
+          <span class="block mt-4 font-semibold text-orange-700">- Mulyono</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Data Section -->
+  <section id="api" class="bg-gradient-to-b from-yellow-50 to-gray-50 py-16 fade-in">
+    <div class="container mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-6 text-yellow-600">Sneakers Recommendation</h3>
+      <p class="mb-8 text-gray-600"></p>
+      <div id="api-container" class="grid md:grid-cols-3 gap-8"></div>
+    </div>
+    <script src="./src/fetch.js"></script>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 bg-gradient-to-r from-yellow-100 to-orange-100 fade-in">
+    <div class="container mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-6 text-gray-800">Contact Us</h3>
+      <form class="max-w-xl mx-auto space-y-4 bg-white p-8 shadow-lg rounded-lg">
+        <input type="text" placeholder="Your Name" class="w-full border p-3 rounded">
+        <input type="email" placeholder="Your Email" class="w-full border p-3 rounded">
+        <textarea placeholder="Your Message" rows="4" class="w-full border p-3 rounded"></textarea>
+        <button class="ripple bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-500 text-black px-6 py-3 rounded-lg hover:from-yellow-500 hover:to-orange-500 transition">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-black via-gray-900 to-yellow-900 text-white text-center py-6">
+    <p>&copy; 2025 Jifath Clean Kick. All rights reserved.</p>
+  </footer>
+
+  <!-- ✨ Animasi Scroll Script -->
+  <script>
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.2 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
